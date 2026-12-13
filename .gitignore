@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python / Django
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+.env
+backend/.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
