@@ -273,6 +273,12 @@ export function LandingPage() {
                   {tag}
                 </button>
               ))}
+              <Link
+                to="/dashboard"
+                className="px-3.5 py-1 rounded-full bg-hf-accentSoft text-hf-accent font-bold hover:opacity-90 transition-opacity inline-flex items-center gap-1"
+              >
+                Open Live Dashboard <ArrowRight className="w-3 h-3" />
+              </Link>
             </motion.div>
           </div>
 

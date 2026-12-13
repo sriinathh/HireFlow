@@ -16,7 +16,7 @@ interface Props {
 
 export function ApplyModal({ job, onClose, onSuccess }: Props) {
   const navigate = useNavigate();
-  const { user } = useAuthStore();
+  const { user, loginDemoRole } = useAuthStore();
   const pushToast = useToastStore((s) => s.push);
 
   const [resumes, setResumes] = useState<Resume[]>([]);
@@ -133,17 +133,31 @@ export function ApplyModal({ job, onClose, onSuccess }: Props) {
             {!user ? (
               <div className="text-center py-6 space-y-4">
                 <p className="text-sm text-hf-muted">
-                  Sign in as a candidate (or use our 1-click Demo Candidate account) to submit your application and track status updates.
+                  Continue instantly as Demo Candidate (or sign in with your own account) to submit your application and track status updates.
                 </p>
-                <button
-                  onClick={() => {
-                    onClose();
-                    navigate("/login");
-                  }}
-                  className="px-5 py-2.5 rounded-xl hf-gradient-bg text-white text-sm font-semibold shadow-glow"
-                >
-                  Sign In to Apply
-                </button>
+                <div className="flex flex-wrap justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      loginDemoRole("candidate").catch(() =>
+                        pushToast({ type: "error", title: "Demo login failed" })
+                      )
+                    }
+                    className="px-5 py-2.5 rounded-xl hf-gradient-bg text-white text-sm font-semibold shadow-glow"
+                  >
+                    Continue as Demo Candidate
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigate("/login");
+                    }}
+                    className="px-4 py-2.5 rounded-xl border border-hf-border text-sm font-semibold text-hf-text hover:bg-hf-surfaceAlt"
+                  >
+                    Sign In
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">

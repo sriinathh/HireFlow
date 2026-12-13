@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/layout/Layout";
+import { DashboardSkeleton } from "./components/ui/Skeletons";
 import { useAuthStore } from "./store/authStore";
 import type { UserRole } from "./types";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
@@ -14,16 +16,68 @@ import { ProfileResumePage } from "./pages/ProfileResumePage";
 import { RecruiterDashboardPage } from "./pages/RecruiterDashboardPage";
 import { RegisterPage } from "./pages/RegisterPage";
 
-function ProtectedRoute({
+function WorkspaceRoute({
   children,
   roles,
+  defaultRole,
 }: {
   children: React.ReactNode;
-  roles?: UserRole[];
+  roles: UserRole[];
+  defaultRole: UserRole;
 }) {
-  const { user } = useAuthStore();
-  if (!user) return <Navigate to="/login" replace />;
-  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />;
+  const { user, loginDemoRole } = useAuthStore();
+  const [authenticating, setAuthenticating] = useState(false);
+  const [authError, setAuthError] = useState(false);
+
+  const needsAuth = !user || !roles.includes(user.role);
+
+  useEffect(() => {
+    if (!needsAuth) return;
+    let active = true;
+    setAuthenticating(true);
+    setAuthError(false);
+    loginDemoRole(defaultRole)
+      .catch(() => {
+        if (active) setAuthError(true);
+      })
+      .finally(() => {
+        if (active) setAuthenticating(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [needsAuth, defaultRole, loginDemoRole]);
+
+  if (authError) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
+        <div className="hf-card rounded-3xl p-8 space-y-3">
+          <h2 className="font-display text-xl font-bold text-hf-text">
+            Backend API Not Reachable
+          </h2>
+          <p className="text-xs text-hf-muted">
+            Ensure Django is running on port 8000 (or run <code>npm run dev</code> in{" "}
+            <code>frontend/</code> to auto-start both servers).
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 rounded-xl hf-gradient-bg text-white text-xs font-bold shadow-glow"
+          >
+            Retry Connection
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (needsAuth || authenticating) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <DashboardSkeleton />
+      </div>
+    );
+  }
+
   return <>{children}</>;
 }
 
@@ -42,41 +96,41 @@ export default function App() {
           <Route
             path="/dashboard"
             element={
-              <ProtectedRoute roles={["candidate", "admin"]}>
+              <WorkspaceRoute roles={["candidate", "admin"]} defaultRole="candidate">
                 <CandidateDashboardPage />
-              </ProtectedRoute>
+              </WorkspaceRoute>
             }
           />
           <Route
             path="/applications"
             element={
-              <ProtectedRoute roles={["candidate", "admin"]}>
+              <WorkspaceRoute roles={["candidate", "admin"]} defaultRole="candidate">
                 <ApplicationTrackerPage />
-              </ProtectedRoute>
+              </WorkspaceRoute>
             }
           />
           <Route
             path="/profile"
             element={
-              <ProtectedRoute roles={["candidate", "admin"]}>
+              <WorkspaceRoute roles={["candidate", "admin"]} defaultRole="candidate">
                 <ProfileResumePage />
-              </ProtectedRoute>
+              </WorkspaceRoute>
             }
           />
           <Route
             path="/recruiter"
             element={
-              <ProtectedRoute roles={["recruiter", "admin"]}>
+              <WorkspaceRoute roles={["recruiter", "admin"]} defaultRole="recruiter">
                 <RecruiterDashboardPage />
-              </ProtectedRoute>
+              </WorkspaceRoute>
             }
           />
           <Route
             path="/admin"
             element={
-              <ProtectedRoute roles={["admin"]}>
+              <WorkspaceRoute roles={["admin"]} defaultRole="admin">
                 <AdminDashboardPage />
-              </ProtectedRoute>
+              </WorkspaceRoute>
             }
           />
           <Route path="*" element={<Navigate to="/" replace />} />

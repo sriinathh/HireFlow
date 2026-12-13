@@ -51,22 +51,11 @@ export function Navbar({ onOpenCommand }: Props) {
   const navLinks = [
     { label: "Jobs", to: "/jobs", icon: Compass },
     { label: "Companies", to: "/companies", icon: Building2 },
-    ...(user?.role === "candidate"
-      ? [
-          { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
-          { label: "Tracker", to: "/applications", icon: ClipboardList },
-          { label: "Profile", to: "/profile", icon: UserCheck },
-        ]
-      : []),
-    ...(user?.role === "recruiter"
-      ? [{ label: "Recruiter ATS", to: "/recruiter", icon: Users }]
-      : []),
-    ...(user?.role === "admin"
-      ? [
-          { label: "Recruiter ATS", to: "/recruiter", icon: Users },
-          { label: "Admin", to: "/admin", icon: Shield },
-        ]
-      : []),
+    { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
+    { label: "Tracker", to: "/applications", icon: ClipboardList },
+    { label: "Profile", to: "/profile", icon: UserCheck },
+    { label: "Recruiter", to: "/recruiter", icon: Users },
+    { label: "Admin", to: "/admin", icon: Shield },
   ];
 
   return (
@@ -213,10 +202,10 @@ export function Navbar({ onOpenCommand }: Props) {
                 Sign In
               </Link>
               <Link
-                to="/register"
+                to="/dashboard"
                 className="px-4 py-2 rounded-xl hf-gradient-bg text-white text-xs font-semibold shadow-glow hover:opacity-95 transition-opacity"
               >
-                Get Started
+                Open Dashboard
               </Link>
             </div>
           )}

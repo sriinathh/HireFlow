@@ -1,7 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import api from "../lib/api";
-import type { User } from "../types";
+import type { User, UserRole } from "../types";
+
+const DEMO_CREDENTIALS: Record<UserRole, { email: string; password: string }> = {
+  candidate: { email: "alex.rivera@hireflow.io", password: "Demo1234!" },
+  recruiter: { email: "elena.vance@hireflow.io", password: "Demo1234!" },
+  admin: { email: "admin@hireflow.io", password: "Demo1234!" },
+};
 
 interface AuthState {
   user: User | null;
@@ -9,6 +15,7 @@ interface AuthState {
   refreshToken: string | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<User>;
+  loginDemoRole: (role: UserRole) => Promise<User>;
   register: (payload: {
     email: string;
     password: string;
@@ -46,6 +53,11 @@ export const useAuthStore = create<AuthState>()(
           set({ isLoading: false });
           throw err;
         }
+      },
+
+      loginDemoRole: async (role) => {
+        const creds = DEMO_CREDENTIALS[role];
+        return get().login(creds.email, creds.password);
       },
 
       register: async (payload) => {

@@ -72,36 +72,48 @@ export function LoginPage() {
           <p className="text-xs text-hf-muted mt-1">Sign in to access your career or hiring workspace</p>
         </div>
 
-        {/* 1-Click Demo Accounts */}
-        <div className="mb-6 p-3.5 rounded-2xl bg-hf-accentSoft/60 border border-hf-accent/20 space-y-2.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-hf-accent flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> Instant 1-Click Demo Access
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => demoLogin("alex.rivera@hireflow.io")}
-              className="py-2 px-2 rounded-xl bg-hf-surface border border-hf-border hover:border-hf-accent text-[11px] font-bold text-hf-text flex flex-col items-center gap-1 transition-all"
-            >
-              <UserCheck className="w-4 h-4 text-indigo-500" />
-              Candidate
-            </button>
-            <button
-              type="button"
-              onClick={() => demoLogin("elena.vance@hireflow.io")}
-              className="py-2 px-2 rounded-xl bg-hf-surface border border-hf-border hover:border-hf-accent text-[11px] font-bold text-hf-text flex flex-col items-center gap-1 transition-all"
-            >
-              <Users className="w-4 h-4 text-sky-500" />
-              Recruiter
-            </button>
-            <button
-              type="button"
-              onClick={() => demoLogin("admin@hireflow.io")}
-              className="py-2 px-2 rounded-xl bg-hf-surface border border-hf-border hover:border-hf-accent text-[11px] font-bold text-hf-text flex flex-col items-center gap-1 transition-all"
-            >
-              <Shield className="w-4 h-4 text-emerald-500" />
-              Admin
-            </button>
+        {/* Bypass Login / Instant 1-Click Demo Accounts */}
+        <div className="mb-6 space-y-3">
+          <button
+            type="button"
+            onClick={() => demoLogin("alex.rivera@hireflow.io")}
+            className="w-full py-3 px-4 rounded-2xl hf-gradient-bg text-white text-sm font-bold shadow-glow hover:opacity-95 transition-opacity flex items-center justify-center gap-2"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Bypass Login & Open Dashboard</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+
+          <div className="p-3.5 rounded-2xl bg-hf-accentSoft/60 border border-hf-accent/20 space-y-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-hf-accent flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" /> Or Jump Directly Into a Role
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => demoLogin("alex.rivera@hireflow.io")}
+                className="py-2 px-2 rounded-xl bg-hf-surface border border-hf-border hover:border-hf-accent text-[11px] font-bold text-hf-text flex flex-col items-center gap-1 transition-all"
+              >
+                <UserCheck className="w-4 h-4 text-indigo-500" />
+                Candidate
+              </button>
+              <button
+                type="button"
+                onClick={() => demoLogin("elena.vance@hireflow.io")}
+                className="py-2 px-2 rounded-xl bg-hf-surface border border-hf-border hover:border-hf-accent text-[11px] font-bold text-hf-text flex flex-col items-center gap-1 transition-all"
+              >
+                <Users className="w-4 h-4 text-sky-500" />
+                Recruiter
+              </button>
+              <button
+                type="button"
+                onClick={() => demoLogin("admin@hireflow.io")}
+                className="py-2 px-2 rounded-xl bg-hf-surface border border-hf-border hover:border-hf-accent text-[11px] font-bold text-hf-text flex flex-col items-center gap-1 transition-all"
+              >
+                <Shield className="w-4 h-4 text-emerald-500" />
+                Admin
+              </button>
+            </div>
           </div>
         </div>
 
